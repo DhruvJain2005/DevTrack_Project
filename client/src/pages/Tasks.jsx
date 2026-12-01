@@ -147,7 +147,9 @@ const Tasks = () => {
                   <span className="badge bg-gray-100 text-gray-600 text-xs">{task.category}</span>
                   <span className={`badge text-xs ${priorityColor[task.priority]}`}>{task.priority}</span>
                   <span className={`badge text-xs ${statusColor[task.status]}`}>{task.status}</span>
-                  {task.dueDate && <span className="text-xs text-gray-400">Due: {new Date(task.dueDate).toLocaleDateString('en-IN')}</span>}
+                  {task.dueDate && task.status !== 'Completed' && (
+                    <span className="text-xs text-gray-400">Due: {new Date(task.dueDate).toLocaleDateString('en-IN')}</span>
+                  )}
                 </div>
               </div>
               <div className="flex gap-2 flex-shrink-0">
